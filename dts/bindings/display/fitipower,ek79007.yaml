@@ -21,3 +21,18 @@ properties:
     type: phandle-array
     description: |
       Backlight control GPIO pin (active high).
+
+  init-commands:
+    type: array
+    default: [0x80, 0x8B, 1, 0,
+              0x81, 0x78, 1, 0,
+              0x82, 0x84, 1, 0,
+              0x83, 0x88, 1, 0,
+              0x84, 0xA8, 1, 0,
+              0x85, 0xE3, 1, 0,
+              0x86, 0x88, 1, 0,
+              0x11, 0x00, 0, 120] # MIPI_DCS_EXIT_SLEEP_MODE is 0x11
+    description: |
+      Display init commands array with: 
+        command   data   length   delay_ms (after)
+      
